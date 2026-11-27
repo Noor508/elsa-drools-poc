@@ -1,0 +1,12 @@
+D:\DotNet\elsa-drools-poc\NCS.Contracts\bin\Debug\net10.0\NCS.Contracts.deps.json
+D:\DotNet\elsa-drools-poc\NCS.Contracts\bin\Debug\net10.0\NCS.Contracts.dll
+D:\DotNet\elsa-drools-poc\NCS.Contracts\bin\Debug\net10.0\NCS.Contracts.pdb
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\NCS.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\NCS.Contracts.AssemblyInfoInputs.cache
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\NCS.Contracts.AssemblyInfo.cs
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\NCS.Contracts.csproj.CoreCompileInputs.cache
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\NCS.Contracts.sourcelink.json
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\NCS.Contracts.dll
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\refint\NCS.Contracts.dll
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\NCS.Contracts.pdb
+D:\DotNet\elsa-drools-poc\NCS.Contracts\obj\Debug\net10.0\ref\NCS.Contracts.dll
