@@ -1,0 +1,131 @@
+@page "/business-rules/drools-decisions"
+@using Elsa.Extensions.Drools.Studio.Components
+@using Elsa.Extensions.Drools.Studio.Services
+@inject IBackendApiClientProvider ApiClientProvider
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Drools Decisions</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.False">
+    <PageHeading Text="Drools Decisions" />
+
+    <MudAlert Severity="Severity.Success" Class="mb-4">
+        Click <b>Edit</b> to open the visual DMN editor. Changes save to the shared volume and apply to Kogito immediately — no container rebuild needed. Version history is tracked automatically.
+    </MudAlert>
+
+    <MudTable Items="_decisions" Dense="true" Hover="true" Elevation="0" Loading="_loading">
+        <ToolBarContent>
+            <MudSpacer />
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="CreateAsync">Add Decision Record</MudButton>
+        </ToolBarContent>
+        <HeaderContent>
+            <MudTh>Key</MudTh>
+            <MudTh>Name</MudTh>
+            <MudTh>Description</MudTh>
+            <MudTh>Updated</MudTh>
+            <MudTh></MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Key">@context.Key</MudTd>
+            <MudTd DataLabel="Name">@context.Name</MudTd>
+            <MudTd DataLabel="Description">@context.Description</MudTd>
+            <MudTd DataLabel="Updated">@context.UpdatedAt.LocalDateTime</MudTd>
+            <MudTd>
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" OnClick="@(() => EditAsync(context))" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" OnClick="@(() => DeleteAsync(context))" />
+            </MudTd>
+        </RowTemplate>
+        <NoRecordsContent>
+            <MudText>No decision records found</MudText>
+        </NoRecordsContent>
+    </MudTable>
+</MudContainer>
+
+@code {
+    private ICollection<DroolsDecisionSummary> _decisions = [];
+    private bool _loading;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task<IDroolsDecisionsApi> GetApiAsync() => await ApiClientProvider.GetApiAsync<IDroolsDecisionsApi>();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        try
+        {
+            var api = await GetApiAsync();
+            _decisions = await api.ListAsync();
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add(e.Message, Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task CreateAsync()
+    {
+        var parameters = new DialogParameters<EditDroolsDecisionDialog> { { x => x.IsNew, true } };
+        var options = new DialogOptions { CloseOnEscapeKey = true, CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraExtraLarge };
+        var dialog = await DialogService.ShowAsync<EditDroolsDecisionDialog>("Add Decision Record", parameters, options);
+        var result = await dialog.Result;
+        if (result is { Canceled: false })
+        {
+            Snackbar.Add("Decision record added.", Severity.Success);
+            await LoadAsync();
+        }
+    }
+
+    private async Task EditAsync(DroolsDecisionSummary summary)
+    {
+        try
+        {
+            var api = await GetApiAsync();
+            var record = await api.GetAsync(summary.Key);
+            var parameters = new DialogParameters<EditDroolsDecisionDialog>
+            {
+                { x => x.IsNew, false },
+                { x => x.Key, record.Key },
+                { x => x.Name, record.Name },
+                { x => x.Description, record.Description },
+                { x => x.Content, record.Content }
+            };
+            var options = new DialogOptions { CloseOnEscapeKey = true, CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraExtraLarge };
+            var dialog = await DialogService.ShowAsync<EditDroolsDecisionDialog>("Edit Decision Record", parameters, options);
+            var result = await dialog.Result;
+            if (result is { Canceled: false })
+            {
+                Snackbar.Add("Decision record updated.", Severity.Success);
+                await LoadAsync();
+            }
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add(e.Message, Severity.Error);
+        }
+    }
+
+    private async Task DeleteAsync(DroolsDecisionSummary summary)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync("Delete record?", $"Remove '{summary.Name}' ({summary.Key}) from Studio? This does not affect Kogito or the .dmn file.", yesText: "Delete", cancelText: "Cancel");
+        if (confirmed != true)
+            return;
+
+        try
+        {
+            var api = await GetApiAsync();
+            await api.DeleteAsync(summary.Key);
+            Snackbar.Add("Decision record deleted.", Severity.Success);
+            await LoadAsync();
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add(e.Message, Severity.Error);
+        }
+    }
+}

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Elsa" Version="3.8.4" />
+    <PackageReference Include="Elsa.ServiceBus.MassTransit" Version="3.8.4" />
+    <PackageReference Include="MassTransit" Version="8.5.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Shared message contracts — no Elsa, no NCS business logic, just DTOs -->
+    <ProjectReference Include="..\..\..\NCS.Contracts\NCS.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

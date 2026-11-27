@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OrderIntake.Api/OrderIntake.Api.csproj" />
+  <Project Path="OrderIntake.Tests/OrderIntake.Tests.csproj" />
+</Solution>

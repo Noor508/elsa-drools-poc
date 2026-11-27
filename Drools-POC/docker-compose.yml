@@ -1,0 +1,97 @@
+# docker-compose.yml — Drools POC (Full Stack)
+#
+# Services:
+#   elsa-server   — .NET workflow engine        http://localhost:5115
+#   elsa-studio   — Blazor Studio UI            http://localhost:6002
+#   kogito        — Kogito/Drools DMN engine    http://localhost:8080
+#   rabbitmq      — MassTransit message broker  http://localhost:15673 (UI)
+#
+# Shared DMN files directory:
+#   Both elsa-server and kogito mount kogito-decisions/src/main/resources
+#   as a bind volume, so the SAME folder is used by everyone:
+#     - VS local dev: ElsaServer writes to ../kogito-decisions/src/main/resources
+#     - Docker:       both containers mount ./kogito-decisions/src/main/resources
+#   No path configuration needed. Works on any machine that clones the repo.
+#
+# USAGE:
+#   First run:    docker compose up -d --build
+#   Normal:       docker compose up -d
+#   Stop:         docker compose down
+
+version: "3.9"
+
+services:
+
+  # ── .NET Workflow Engine ──────────────────────────────────────────────────
+  elsa-server:
+    build:
+      context: .
+      dockerfile: ElsaServer/Dockerfile
+    container_name: drools-poc-elsa-server
+    ports:
+      - "5115:5115"
+    environment:
+      ASPNETCORE_URLS: "http://+:5115"
+      Kogito__BaseUrl: "http://kogito:8080"
+      Kogito__DmnSharedPath: "/dmn-files"
+      MassTransit__RabbitMq__ConnectionString: "amqp://guest:guest@rabbitmq:5672/"
+    volumes:
+      - elsa-data:/app/data        # SQLite DB (persisted across restarts)
+      - ./kogito-decisions/src/main/resources:/dmn-files  # Same folder VS writes to locally
+    depends_on:
+      - kogito
+      - rabbitmq
+    restart: unless-stopped
+
+  # ── Blazor Studio UI ─────────────────────────────────────────────────────
+  elsa-studio:
+    build:
+      context: .
+      dockerfile: ElsaStudioBlazorWasm/Dockerfile
+    container_name: drools-poc-elsa-studio
+    ports:
+      - "6002:6002"
+    environment:
+      ASPNETCORE_URLS: "http://+:6002"
+    depends_on:
+      - elsa-server
+    restart: unless-stopped
+
+  # ── Kogito Decision Engine (Drools DMN runtime) ─────────────────────────
+  kogito:
+    build:
+      context: ./kogito-decisions
+      dockerfile: Dockerfile
+    container_name: drools-poc-kogito
+    ports:
+      - "8080:8080"
+    environment:
+      QUARKUS_HTTP_PORT: "8080"
+      DMN_SHARED_PATH: "/dmn"
+    volumes:
+      - ./kogito-decisions/src/main/resources:/dmn  # Same folder as elsa-server
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/q/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # ── RabbitMQ Message Broker ───────────────────────────────────────────────
+  rabbitmq:
+    image: "rabbitmq:3-management"
+    container_name: drools-poc-rabbitmq
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  elsa-data:

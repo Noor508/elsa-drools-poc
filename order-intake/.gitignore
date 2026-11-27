@@ -1,0 +1,14 @@
+## .NET
+bin/
+obj/
+*.user
+.vs/
+*.suo
+
+## Angular
+node_modules/
+dist/
+.angular/
+
+## Misc
+*.DS_Store

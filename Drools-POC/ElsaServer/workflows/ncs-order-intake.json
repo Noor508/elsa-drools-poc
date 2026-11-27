@@ -1,0 +1,805 @@
+{
+  "definitionId": "ncs-order-intake-stage1-3",
+  "name": "NCS Order Intake (Stages 1-3)",
+  "description": "Complete NCS order intake workflow: Customer Setup → Parties → Properties → Order Submission. Shows NCS custom activities, event-based user input pauses, DMN decision making via Kogito/Drools, and RabbitMQ message publishing via MassTransit.",
+  "variables": [
+    {
+      "id": "var-requestbody",
+      "name": "RequestBody",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    },
+    {
+      "id": "var-createorderresult",
+      "name": "CreateOrderResult",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    },
+    {
+      "id": "var-step1data",
+      "name": "Step1Data",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    },
+    {
+      "id": "var-step2data",
+      "name": "Step2Data",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    },
+    {
+      "id": "var-step3propdata",
+      "name": "Step3PropertyData",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    },
+    {
+      "id": "var-step3loandata",
+      "name": "Step3LoanData",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    },
+    {
+      "id": "var-productdecision",
+      "name": "ProductDecisionResult",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    },
+    {
+      "id": "var-validationdecision",
+      "name": "ValidationResult",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    },
+    {
+      "id": "var-step4fixdata",
+      "name": "Step4FixData",
+      "typeName": "Object",
+      "isArray": false,
+      "storageDriverTypeName": "WorkflowInstanceStorageDriver"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "customProperties": {},
+  "root": {
+    "id": "root-flowchart",
+    "nodeId": "Workflow1:root-flowchart",
+    "name": "Flowchart1",
+    "type": "Elsa.Flowchart",
+    "version": 1,
+    "customProperties": {
+      "notFoundConnections": [],
+      "canStartWorkflow": false,
+      "runAsynchronously": false
+    },
+    "metadata": {},
+    "activities": [
+
+      {
+        "path": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "ncs/order-intake/start" }
+        },
+        "supportedMethods": {
+          "typeName": "List<String>",
+          "expression": { "type": "Object", "value": "[\"POST\"]" }
+        },
+        "authorize": {
+          "typeName": "Boolean",
+          "expression": { "type": "Literal", "value": false }
+        },
+        "policy": {
+          "typeName": "String",
+          "expression": { "type": "Literal" }
+        },
+        "requestTimeout": null, "requestSizeLimit": null, "fileSizeLimit": null,
+        "allowedFileExtensions": null, "blockedFileExtensions": null, "allowedMimeTypes": null,
+        "exposeRequestTooLargeOutcome": false, "exposeFileTooLargeOutcome": false,
+        "exposeInvalidFileExtensionOutcome": false, "exposeInvalidFileMimeTypeOutcome": false,
+        "parsedContent": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-requestbody" }
+        },
+        "files": null, "file": null, "routeData": null, "queryStringData": null, "headers": null, "result": null,
+        "id": "act-http-start",
+        "nodeId": "Workflow1:root-flowchart:act-http-start",
+        "name": "StartOrderIntake",
+        "type": "Elsa.HttpEndpoint",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": true, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 100, "y": 100 }, "size": { "width": 220, "height": 60 } }
+        }
+      },
+
+      {
+        "orderData": {
+          "typeName": "Object",
+          "expression": {
+            "type": "Variable",
+            "value": { "id": "var-requestbody", "name": "RequestBody", "typeName": "Object", "storageDriverTypeName": "WorkflowInstanceStorageDriver" }
+          }
+        },
+        "result": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-createorderresult" }
+        },
+        "id": "act-create-order",
+        "nodeId": "Workflow1:root-flowchart:act-create-order",
+        "name": "CreateNcsOrder",
+        "type": "NCS.CreateOrderActivity",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 380, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "correlationId": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return String(order ? order.id : '');"
+          }
+        },
+        "id": "act-correlate",
+        "nodeId": "Workflow1:root-flowchart:act-correlate",
+        "name": "SetCorrelationId",
+        "type": "Elsa.Correlate",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 660, "y": 100 }, "size": { "width": 200, "height": 54 } }
+        }
+      },
+
+      {
+        "statusCode": {
+          "typeName": "HttpStatusCode",
+          "expression": { "type": "Literal", "value": "Accepted" }
+        },
+        "content": {
+          "typeName": "Object",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); var body = getVariable('RequestBody'); return { orderId: order ? order.id : null, orderNumber: order ? order.orderNumber : null, publicId: order ? order.publicId : null, transactionType: body ? body.transactionType : null, status: 'IntakeStarted', message: 'Order intake workflow started. Submit step 1 form to continue.', resumeEventName: 'NcsStep1CustomerInfo' };"
+          }
+        },
+        "contentType": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "application/json" }
+        },
+        "responseHeaders": {
+          "typeName": "HttpHeaders",
+          "expression": { "type": "Literal" }
+        },
+        "id": "act-http-202",
+        "nodeId": "Workflow1:root-flowchart:act-http-202",
+        "name": "RespondAccepted",
+        "type": "Elsa.WriteHttpResponse",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 940, "y": 100 }, "size": { "width": 235, "height": 54 } }
+        }
+      },
+
+      {
+        "eventName": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "NcsStep1CustomerInfo" }
+        },
+        "result": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-step1data" }
+        },
+        "id": "act-wait-step1",
+        "nodeId": "Workflow1:root-flowchart:act-wait-step1",
+        "name": "WaitStep1CustomerInfo",
+        "type": "Elsa.Event",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 1240, "y": 100 }, "size": { "width": 240, "height": 54 } }
+        }
+      },
+
+      {
+        "text": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var p = getInput('Payload'); return '[NCS Intake] Step 1 received — Customer: ' + (p ? (p.customerName || 'unknown') : 'unknown') + ', Email: ' + (p ? (p.contactEmail || 'unknown') : 'unknown');"
+          }
+        },
+        "id": "act-log-step1-recv",
+        "nodeId": "Workflow1:root-flowchart:act-log-step1-recv",
+        "name": "LogStep1Received",
+        "type": "Elsa.WriteLine",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 1540, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "decisionKey": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "ProductEligibility" }
+        },
+        "context": {
+          "typeName": "Object",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var body = getVariable('RequestBody'); var s1 = getVariable('Step1Data'); return { transactionType: body ? body.transactionType : (s1 ? s1.transactionType : 'Purchase'), purchasePrice: body ? (body.purchasePrice || 0) : (s1 ? (s1.purchasePrice || 0) : 0), propertyState: body ? (body.propertyState || 'TX') : (s1 ? (s1.propertyState || 'TX') : 'TX') };"
+          }
+        },
+        "result": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-productdecision" }
+        },
+        "id": "act-product-elig",
+        "nodeId": "Workflow1:root-flowchart:act-product-elig",
+        "name": "EvaluateProductEligibility",
+        "type": "Drools.EvaluateDecision",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 1840, "y": 100 }, "size": { "width": 260, "height": 54 } }
+        }
+      },
+
+      {
+        "text": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var d = getVariable('ProductDecisionResult'); var pe = d && d.result && d.result.ProductEligibility ? d.result.ProductEligibility : {}; return '[NCS Intake] DMN Product Routing — ProductType: ' + (pe.productType || 'Unknown') + ', RiskLevel: ' + (pe.riskLevel || 'Unknown') + ', RequiresUnderwriting: ' + (pe.requiresUnderwriting || false) + '. ' + (pe.routingNote || '');"
+          }
+        },
+        "id": "act-log-dmn-result",
+        "nodeId": "Workflow1:root-flowchart:act-log-dmn-result",
+        "name": "LogProductEligibilityResult",
+        "type": "Elsa.WriteLine",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 2160, "y": 100 }, "size": { "width": 260, "height": 54 } }
+        }
+      },
+
+      {
+        "condition": {
+          "typeName": "Boolean",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var d = getVariable('ProductDecisionResult'); var pe = d && d.result && d.result.ProductEligibility ? d.result.ProductEligibility : {}; return pe.riskLevel === 'High';"
+          }
+        },
+        "id": "act-risk-check",
+        "nodeId": "Workflow1:root-flowchart:act-risk-check",
+        "name": "CheckHighRisk",
+        "type": "Elsa.FlowDecision",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 2480, "y": 100 }, "size": { "width": 200, "height": 54 } }
+        }
+      },
+
+      {
+        "text": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return '[NCS Intake] ⚠ HIGH RISK ORDER — Order ' + (order ? order.orderNumber : '?') + ' flagged for manual underwriting review before parties can be added.';"
+          }
+        },
+        "id": "act-log-high-risk",
+        "nodeId": "Workflow1:root-flowchart:act-log-high-risk",
+        "name": "LogHighRiskFlag",
+        "type": "Elsa.WriteLine",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 2740, "y": 280 }, "size": { "width": 260, "height": 54 } }
+        }
+      },
+
+      {
+        "eventName": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "NcsStep2Parties" }
+        },
+        "result": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-step2data" }
+        },
+        "id": "act-wait-step2",
+        "nodeId": "Workflow1:root-flowchart:act-wait-step2",
+        "name": "WaitStep2Parties",
+        "type": "Elsa.Event",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 3060, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "orderId": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return order ? order.id : '';"
+          }
+        },
+        "parties": {
+          "typeName": "Object",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var p = getInput('Payload'); return p ? (p.parties || []) : [];"
+          }
+        },
+        "id": "act-add-parties",
+        "nodeId": "Workflow1:root-flowchart:act-add-parties",
+        "name": "AddPartiesNcs",
+        "type": "NCS.AddPartiesActivity",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 3340, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "text": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var p = getInput('Payload'); var parties = p ? (p.parties || []) : []; return '[NCS Intake] Step 2 complete — ' + parties.length + ' party/parties added to order.';"
+          }
+        },
+        "id": "act-log-parties-done",
+        "nodeId": "Workflow1:root-flowchart:act-log-parties-done",
+        "name": "LogPartiesAdded",
+        "type": "Elsa.WriteLine",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 3620, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "eventName": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "NcsStep3Property" }
+        },
+        "result": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-step3propdata" }
+        },
+        "id": "act-wait-step3-prop",
+        "nodeId": "Workflow1:root-flowchart:act-wait-step3-prop",
+        "name": "WaitStep3Property",
+        "type": "Elsa.Event",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 3900, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "orderId": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return order ? order.id : '';"
+          }
+        },
+        "propertyData": {
+          "typeName": "Object",
+          "expression": {
+            "type": "JavaScript",
+            "value": "getInput('Payload')"
+          }
+        },
+        "id": "act-add-property",
+        "nodeId": "Workflow1:root-flowchart:act-add-property",
+        "name": "AddPropertyNcs",
+        "type": "NCS.AddPropertyActivity",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 4180, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "eventName": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "NcsStep3Loan" }
+        },
+        "result": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-step3loandata" }
+        },
+        "id": "act-wait-step3-loan",
+        "nodeId": "Workflow1:root-flowchart:act-wait-step3-loan",
+        "name": "WaitStep3Loan",
+        "type": "Elsa.Event",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 4460, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "orderId": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return order ? order.id : '';"
+          }
+        },
+        "loanData": {
+          "typeName": "Object",
+          "expression": {
+            "type": "JavaScript",
+            "value": "getInput('Payload')"
+          }
+        },
+        "id": "act-add-loan",
+        "nodeId": "Workflow1:root-flowchart:act-add-loan",
+        "name": "AddLoanNcs",
+        "type": "NCS.AddLoanActivity",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 4740, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "decisionKey": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "OrderValidation" }
+        },
+        "context": {
+          "typeName": "Object",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var body = getVariable('RequestBody'); return { hasParties: true, hasProperty: true, hasLoan: true, transactionType: body ? body.transactionType : 'Purchase', purchasePrice: body ? (body.purchasePrice || 0) : 0, hasBuyer: true, hasSeller: true };"
+          }
+        },
+        "result": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-validationdecision" }
+        },
+        "id": "act-order-valid",
+        "nodeId": "Workflow1:root-flowchart:act-order-valid",
+        "name": "EvaluateOrderValidation",
+        "type": "Drools.EvaluateDecision",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 5020, "y": 100 }, "size": { "width": 260, "height": 54 } }
+        }
+      },
+
+      {
+        "text": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var d = getVariable('ValidationResult'); var results = d && d.result && d.result.OrderValidation ? d.result.OrderValidation : []; var errors = results.filter(function(r) { return r.isValid === false; }); return '[NCS Intake] DMN Order Validation — ' + (errors.length === 0 ? 'PASSED. Order is ready for submission.' : 'FAILED. ' + errors.length + ' error(s): ' + errors.map(function(e) { return e.validationError; }).join(' | '));"
+          }
+        },
+        "id": "act-log-validation",
+        "nodeId": "Workflow1:root-flowchart:act-log-validation",
+        "name": "LogValidationResult",
+        "type": "Elsa.WriteLine",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 5340, "y": 100 }, "size": { "width": 260, "height": 54 } }
+        }
+      },
+
+      {
+        "condition": {
+          "typeName": "Boolean",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var d = getVariable('ValidationResult'); var results = d && d.result && d.result.OrderValidation ? d.result.OrderValidation : []; return results.some(function(r) { return r.isValid === false && r.severity === 'Error'; });"
+          }
+        },
+        "id": "act-valid-check",
+        "nodeId": "Workflow1:root-flowchart:act-valid-check",
+        "name": "CheckValidationErrors",
+        "type": "Elsa.FlowDecision",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 5660, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "eventName": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "NcsStep4ValidationFix" }
+        },
+        "result": {
+          "typeName": "Object",
+          "memoryReference": { "id": "var-step4fixdata" }
+        },
+        "id": "act-wait-step4-fix",
+        "nodeId": "Workflow1:root-flowchart:act-wait-step4-fix",
+        "name": "WaitValidationFix",
+        "type": "Elsa.Event",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 5920, "y": 280 }, "size": { "width": 240, "height": 54 } }
+        }
+      },
+
+      {
+        "orderId": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return order ? order.id : '';"
+          }
+        },
+        "customerName": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var s1 = getVariable('Step1Data'); return s1 ? (s1.customerName || '') : '';"
+          }
+        },
+        "notes": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var d = getVariable('ProductDecisionResult'); var pe = d && d.result && d.result.ProductEligibility ? d.result.ProductEligibility : {}; return 'Order intake completed via Elsa workflow. Product: ' + (pe.productType || 'Standard') + ', Risk: ' + (pe.riskLevel || 'Standard') + ', Underwriting: ' + (pe.requiresUnderwriting ? 'Required' : 'Not required') + '.';"
+          }
+        },
+        "id": "act-submit-order",
+        "nodeId": "Workflow1:root-flowchart:act-submit-order",
+        "name": "SubmitOrderNcs",
+        "type": "NCS.SubmitOrderActivity",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 6200, "y": 100 }, "size": { "width": 220, "height": 54 } }
+        }
+      },
+
+      {
+        "orderId": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return order ? order.id : '';"
+          }
+        },
+        "orderNumber": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return order ? (order.orderNumber || '') : '';"
+          }
+        },
+        "publicId": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); return order ? (order.publicId || '') : '';"
+          }
+        },
+        "productType": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var d = getVariable('ProductDecisionResult'); var pe = d && d.result && d.result.ProductEligibility ? d.result.ProductEligibility : {}; return pe.productType || 'LendersPolicy';"
+          }
+        },
+        "riskLevel": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var d = getVariable('ProductDecisionResult'); var pe = d && d.result && d.result.ProductEligibility ? d.result.ProductEligibility : {}; return pe.riskLevel || 'Medium';"
+          }
+        },
+        "customerName": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var s1 = getVariable('Step1Data'); return s1 ? (s1.customerName || '') : '';"
+          }
+        },
+        "contactEmail": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var s1 = getVariable('Step1Data'); return s1 ? (s1.contactEmail || '') : '';"
+          }
+        },
+        "id": "act-publish-rmq",
+        "nodeId": "Workflow1:root-flowchart:act-publish-rmq",
+        "name": "PublishOrderIntakeComplete",
+        "type": "NCS.PublishOrderIntakeCompleteActivity",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 6480, "y": 100 }, "size": { "width": 260, "height": 54 } }
+        }
+      },
+
+      {
+        "text": {
+          "typeName": "String",
+          "expression": {
+            "type": "JavaScript",
+            "value": "var order = getVariable('CreateOrderResult'); var d = getVariable('ProductDecisionResult'); var pe = d && d.result && d.result.ProductEligibility ? d.result.ProductEligibility : {}; var s1 = getVariable('Step1Data'); return '[NCS Intake] ✓ ORDER INTAKE COMPLETE — Order: ' + (order ? order.orderNumber : '?') + ', Customer: ' + (s1 ? s1.customerName : '?') + ', Product: ' + (pe.productType || '?') + ', Risk: ' + (pe.riskLevel || '?') + '. RabbitMQ event published. Order ready for Compliance Screening (Stage 4).';"
+          }
+        },
+        "id": "act-log-complete",
+        "nodeId": "Workflow1:root-flowchart:act-log-complete",
+        "name": "LogOrderIntakeComplete",
+        "type": "Elsa.WriteLine",
+        "version": 1,
+        "customProperties": { "canStartWorkflow": false, "runAsynchronously": false },
+        "metadata": {
+          "designer": { "position": { "x": 6800, "y": 100 }, "size": { "width": 260, "height": 54 } }
+        }
+      }
+
+    ],
+    "variables": [],
+    "connections": [
+      {
+        "source": { "activity": "act-http-start", "port": "Done" },
+        "target": { "activity": "act-create-order", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-create-order", "port": "Done" },
+        "target": { "activity": "act-correlate", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-correlate", "port": "Done" },
+        "target": { "activity": "act-http-202", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-http-202", "port": "Done" },
+        "target": { "activity": "act-wait-step1", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-wait-step1", "port": "Done" },
+        "target": { "activity": "act-log-step1-recv", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-log-step1-recv", "port": "Done" },
+        "target": { "activity": "act-product-elig", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-product-elig", "port": "Done" },
+        "target": { "activity": "act-log-dmn-result", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-log-dmn-result", "port": "Done" },
+        "target": { "activity": "act-risk-check", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-risk-check", "port": "True" },
+        "target": { "activity": "act-log-high-risk", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-risk-check", "port": "False" },
+        "target": { "activity": "act-wait-step2", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-log-high-risk", "port": "Done" },
+        "target": { "activity": "act-wait-step2", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-wait-step2", "port": "Done" },
+        "target": { "activity": "act-add-parties", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-add-parties", "port": "Done" },
+        "target": { "activity": "act-log-parties-done", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-log-parties-done", "port": "Done" },
+        "target": { "activity": "act-wait-step3-prop", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-wait-step3-prop", "port": "Done" },
+        "target": { "activity": "act-add-property", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-add-property", "port": "Done" },
+        "target": { "activity": "act-wait-step3-loan", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-wait-step3-loan", "port": "Done" },
+        "target": { "activity": "act-add-loan", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-add-loan", "port": "Done" },
+        "target": { "activity": "act-order-valid", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-order-valid", "port": "Done" },
+        "target": { "activity": "act-log-validation", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-log-validation", "port": "Done" },
+        "target": { "activity": "act-valid-check", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-valid-check", "port": "True" },
+        "target": { "activity": "act-wait-step4-fix", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-valid-check", "port": "False" },
+        "target": { "activity": "act-submit-order", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-wait-step4-fix", "port": "Done" },
+        "target": { "activity": "act-submit-order", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-submit-order", "port": "Done" },
+        "target": { "activity": "act-publish-rmq", "port": "In" },
+        "vertices": []
+      },
+      {
+        "source": { "activity": "act-publish-rmq", "port": "Done" },
+        "target": { "activity": "act-log-complete", "port": "In" },
+        "vertices": []
+      }
+    ]
+  }
+}

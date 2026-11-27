@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+             id="OrderValidation"
+             name="OrderValidation"
+             namespace="http://camunda.org/schema/1.0/dmn">
+
+  <inputData id="id-hasParties" name="hasParties">
+    <variable id="v-hasParties" name="hasParties" typeRef="boolean"/>
+  </inputData>
+  <inputData id="id-hasProperty" name="hasProperty">
+    <variable id="v-hasProperty" name="hasProperty" typeRef="boolean"/>
+  </inputData>
+  <inputData id="id-hasLoan" name="hasLoan">
+    <variable id="v-hasLoan" name="hasLoan" typeRef="boolean"/>
+  </inputData>
+  <inputData id="id-transactionType" name="transactionType">
+    <variable id="v-transactionType" name="transactionType" typeRef="string"/>
+  </inputData>
+  <inputData id="id-purchasePrice" name="purchasePrice">
+    <variable id="v-purchasePrice" name="purchasePrice" typeRef="number"/>
+  </inputData>
+  <inputData id="id-hasBuyer" name="hasBuyer">
+    <variable id="v-hasBuyer" name="hasBuyer" typeRef="boolean"/>
+  </inputData>
+  <inputData id="id-hasSeller" name="hasSeller">
+    <variable id="v-hasSeller" name="hasSeller" typeRef="boolean"/>
+  </inputData>
+
+  <decision id="OrderValidation" name="OrderValidation">
+    <variable id="v_OrderValidation" name="OrderValidation" typeRef="Any"/>
+    <informationRequirement id="ir-hasParties">
+      <requiredInput href="#id-hasParties"/>
+    </informationRequirement>
+    <informationRequirement id="ir-hasProperty">
+      <requiredInput href="#id-hasProperty"/>
+    </informationRequirement>
+    <informationRequirement id="ir-hasLoan">
+      <requiredInput href="#id-hasLoan"/>
+    </informationRequirement>
+    <informationRequirement id="ir-transactionType">
+      <requiredInput href="#id-transactionType"/>
+    </informationRequirement>
+    <informationRequirement id="ir-purchasePrice">
+      <requiredInput href="#id-purchasePrice"/>
+    </informationRequirement>
+    <informationRequirement id="ir-hasBuyer">
+      <requiredInput href="#id-hasBuyer"/>
+    </informationRequirement>
+    <informationRequirement id="ir-hasSeller">
+      <requiredInput href="#id-hasSeller"/>
+    </informationRequirement>
+
+    <decisionTable id="dt-OrderValidation" hitPolicy="COLLECT">
+
+      <input id="i-hasParties" label="Has Parties">
+        <inputExpression id="ie-hasParties" typeRef="boolean">
+          <text>hasParties</text>
+        </inputExpression>
+      </input>
+
+      <input id="i-hasProperty" label="Has Property">
+        <inputExpression id="ie-hasProperty" typeRef="boolean">
+          <text>hasProperty</text>
+        </inputExpression>
+      </input>
+
+      <input id="i-hasLoan" label="Has Loan">
+        <inputExpression id="ie-hasLoan" typeRef="boolean">
+          <text>hasLoan</text>
+        </inputExpression>
+      </input>
+
+      <input id="i-transactionType" label="Transaction Type">
+        <inputExpression id="ie-transactionType" typeRef="string">
+          <text>transactionType</text>
+        </inputExpression>
+      </input>
+
+      <input id="i-purchasePrice" label="Purchase Price">
+        <inputExpression id="ie-purchasePrice" typeRef="number">
+          <text>purchasePrice</text>
+        </inputExpression>
+      </input>
+
+      <input id="i-hasBuyer" label="Has Buyer Party">
+        <inputExpression id="ie-hasBuyer" typeRef="boolean">
+          <text>hasBuyer</text>
+        </inputExpression>
+      </input>
+
+      <input id="i-hasSeller" label="Has Seller Party">
+        <inputExpression id="ie-hasSeller" typeRef="boolean">
+          <text>hasSeller</text>
+        </inputExpression>
+      </input>
+
+      <output id="o-isValid" label="Is Valid" name="isValid" typeRef="boolean"/>
+      <output id="o-validationError" label="Validation Error" name="validationError" typeRef="string"/>
+      <output id="o-severity" label="Severity" name="severity" typeRef="string"/>
+
+      <!-- Rule 1: No parties added -->
+      <rule id="v1">
+        <inputEntry id="v1-i1"><text>false</text></inputEntry>
+        <inputEntry id="v1-i2"><text>-</text></inputEntry>
+        <inputEntry id="v1-i3"><text>-</text></inputEntry>
+        <inputEntry id="v1-i4"><text>-</text></inputEntry>
+        <inputEntry id="v1-i5"><text>-</text></inputEntry>
+        <inputEntry id="v1-i6"><text>-</text></inputEntry>
+        <inputEntry id="v1-i7"><text>-</text></inputEntry>
+        <outputEntry id="v1-o1"><text>false</text></outputEntry>
+        <outputEntry id="v1-o2"><text>"At least one party (Buyer, Seller, or Lender) must be added before submission."</text></outputEntry>
+        <outputEntry id="v1-o3"><text>"Error"</text></outputEntry>
+      </rule>
+
+      <!-- Rule 2: No property added -->
+      <rule id="v2">
+        <inputEntry id="v2-i1"><text>-</text></inputEntry>
+        <inputEntry id="v2-i2"><text>false</text></inputEntry>
+        <inputEntry id="v2-i3"><text>-</text></inputEntry>
+        <inputEntry id="v2-i4"><text>-</text></inputEntry>
+        <inputEntry id="v2-i5"><text>-</text></inputEntry>
+        <inputEntry id="v2-i6"><text>-</text></inputEntry>
+        <inputEntry id="v2-i7"><text>-</text></inputEntry>
+        <outputEntry id="v2-o1"><text>false</text></outputEntry>
+        <outputEntry id="v2-o2"><text>"Property information must be added before submission."</text></outputEntry>
+        <outputEntry id="v2-o3"><text>"Error"</text></outputEntry>
+      </rule>
+
+      <!-- Rule 3: Purchase with no loan -->
+      <rule id="v3">
+        <inputEntry id="v3-i1"><text>-</text></inputEntry>
+        <inputEntry id="v3-i2"><text>-</text></inputEntry>
+        <inputEntry id="v3-i3"><text>false</text></inputEntry>
+        <inputEntry id="v3-i4"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="v3-i5"><text>-</text></inputEntry>
+        <inputEntry id="v3-i6"><text>-</text></inputEntry>
+        <inputEntry id="v3-i7"><text>-</text></inputEntry>
+        <outputEntry id="v3-o1"><text>false</text></outputEntry>
+        <outputEntry id="v3-o2"><text>"Loan information is required for Purchase transactions."</text></outputEntry>
+        <outputEntry id="v3-o3"><text>"Error"</text></outputEntry>
+      </rule>
+
+      <!-- Rule 4: Purchase with no purchase price -->
+      <rule id="v4">
+        <inputEntry id="v4-i1"><text>-</text></inputEntry>
+        <inputEntry id="v4-i2"><text>-</text></inputEntry>
+        <inputEntry id="v4-i3"><text>-</text></inputEntry>
+        <inputEntry id="v4-i4"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="v4-i5"><text>&lt;= 0</text></inputEntry>
+        <inputEntry id="v4-i6"><text>-</text></inputEntry>
+        <inputEntry id="v4-i7"><text>-</text></inputEntry>
+        <outputEntry id="v4-o1"><text>false</text></outputEntry>
+        <outputEntry id="v4-o2"><text>"Purchase price must be greater than zero for Purchase transactions."</text></outputEntry>
+        <outputEntry id="v4-o3"><text>"Error"</text></outputEntry>
+      </rule>
+
+      <!-- Rule 5: Purchase with no Buyer party -->
+      <rule id="v5">
+        <inputEntry id="v5-i1"><text>-</text></inputEntry>
+        <inputEntry id="v5-i2"><text>-</text></inputEntry>
+        <inputEntry id="v5-i3"><text>-</text></inputEntry>
+        <inputEntry id="v5-i4"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="v5-i5"><text>-</text></inputEntry>
+        <inputEntry id="v5-i6"><text>false</text></inputEntry>
+        <inputEntry id="v5-i7"><text>-</text></inputEntry>
+        <outputEntry id="v5-o1"><text>false</text></outputEntry>
+        <outputEntry id="v5-o2"><text>"A Buyer party is required for Purchase transactions."</text></outputEntry>
+        <outputEntry id="v5-o3"><text>"Error"</text></outputEntry>
+      </rule>
+
+      <!-- Rule 6: Purchase with no Seller party — Warning only -->
+      <rule id="v6">
+        <inputEntry id="v6-i1"><text>-</text></inputEntry>
+        <inputEntry id="v6-i2"><text>-</text></inputEntry>
+        <inputEntry id="v6-i3"><text>-</text></inputEntry>
+        <inputEntry id="v6-i4"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="v6-i5"><text>-</text></inputEntry>
+        <inputEntry id="v6-i6"><text>-</text></inputEntry>
+        <inputEntry id="v6-i7"><text>false</text></inputEntry>
+        <outputEntry id="v6-o1"><text>true</text></outputEntry>
+        <outputEntry id="v6-o2"><text>"Seller party not yet added. Required before commitment issuance."</text></outputEntry>
+        <outputEntry id="v6-o3"><text>"Warning"</text></outputEntry>
+      </rule>
+
+      <!-- Rule 7: Construction with no loan -->
+      <rule id="v7">
+        <inputEntry id="v7-i1"><text>-</text></inputEntry>
+        <inputEntry id="v7-i2"><text>-</text></inputEntry>
+        <inputEntry id="v7-i3"><text>false</text></inputEntry>
+        <inputEntry id="v7-i4"><text>"Construction"</text></inputEntry>
+        <inputEntry id="v7-i5"><text>-</text></inputEntry>
+        <inputEntry id="v7-i6"><text>-</text></inputEntry>
+        <inputEntry id="v7-i7"><text>-</text></inputEntry>
+        <outputEntry id="v7-o1"><text>false</text></outputEntry>
+        <outputEntry id="v7-o2"><text>"Construction loan details are required for Construction transactions."</text></outputEntry>
+        <outputEntry id="v7-o3"><text>"Error"</text></outputEntry>
+      </rule>
+
+    </decisionTable>
+  </decision>
+
+</definitions>

@@ -1,0 +1,318 @@
+{
+  "info": {
+    "name": "Drools POC — Full Test Suite",
+    "description": "Complete test suite for the Drools/Kogito POC. Run requests in folder order to verify all scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl",   "value": "https://localhost:5002", "type": "string" },
+    { "key": "kogitoUrl", "value": "http://localhost:8080",  "type": "string" },
+    { "key": "token",     "value": "",                       "type": "string" },
+    { "key": "orderId1",  "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "type": "string" },
+    { "key": "orderId2",  "value": "7c1a4e2a-9b3d-4f2e-8a6b-1d2c3e4f5a6b", "type": "string" },
+    { "key": "orderId3",  "value": "9d8c7b6a-5e4f-4a3b-9c2d-1e0f9a8b7c6d", "type": "string" }
+  ],
+  "item": [
+
+    {
+      "name": "0. Auth — Login",
+      "item": [
+        {
+          "name": "Login (get Bearer token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.accessToken) {",
+                  "    pm.collectionVariables.set('token', json.accessToken);",
+                  "    console.log('Token saved.');",
+                  "} else {",
+                  "    console.error('No accessToken in response:', JSON.stringify(json));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/elsa/api/identity/login", "host": ["{{baseUrl}}"], "path": ["elsa","api","identity","login"] }
+          },
+          "_description": "MUST run first. Saves Bearer token to collection variable automatically."
+        }
+      ]
+    },
+
+    {
+      "name": "1. Order Workflows — Approval & Rejection",
+      "item": [
+
+        {
+          "name": "1A — Submit order BELOW threshold (total=250) → APPROVED",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId1}}\",\n  \"customer\": \"Acme Corp\",\n  \"total\": 250\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/workflows/orders", "host": ["{{baseUrl}}"], "path": ["workflows","orders"] }
+          },
+          "_description": "Expected: 202 Accepted. In Studio: Order Approval=Finished(Approved), Manual Review=Suspended."
+        },
+
+        {
+          "name": "1B — Submit order ABOVE threshold (total=5000) → AUTO-REJECTED",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId2}}\",\n  \"customer\": \"Big Spender Inc\",\n  \"total\": 5000\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/workflows/orders", "host": ["{{baseUrl}}"], "path": ["workflows","orders"] }
+          },
+          "_description": "Expected: 202 Accepted. In Studio: Order Approval=Finished(Rejected), Manual Review=Suspended."
+        },
+
+        {
+          "name": "1C — Submit order for Manual Review E2E (total=300)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId3}}\",\n  \"customer\": \"Test Corp\",\n  \"total\": 300\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/workflows/orders", "host": ["{{baseUrl}}"], "path": ["workflows","orders"] }
+          },
+          "_description": "Expected: 202 Accepted. Use orderId3 in step 2 to approve/reject via manual review."
+        }
+
+      ]
+    },
+
+    {
+      "name": "2. Manual Review Decision",
+      "item": [
+
+        {
+          "name": "2A — List workflow instances (check Suspended status)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/elsa/api/workflow-instances?page=0&pageSize=10&orderBy=Created&orderDirection=Descending",
+              "host": ["{{baseUrl}}"],
+              "path": ["elsa","api","workflow-instances"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "pageSize", "value": "10" },
+                { "key": "orderBy", "value": "Created" },
+                { "key": "orderDirection", "value": "Descending" }
+              ]
+            }
+          },
+          "_description": "Expected: Shows Manual Review instances in 'Suspended' status. Order Approval instances in 'Finished'."
+        },
+
+        {
+          "name": "2B — Human APPROVE the suspended review (orderId3)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId3}}\",\n  \"decision\": \"approve\",\n  \"reviewer\": \"jane.doe\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/workflows/review-decision", "host": ["{{baseUrl}}"], "path": ["workflows","review-decision"] }
+          },
+          "_description": "Expected: 200 OK. Manual Review instance transitions Suspended → Finished (APPROVED logged)."
+        },
+
+        {
+          "name": "2C — Human REJECT the suspended review (orderId1)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId1}}\",\n  \"decision\": \"reject\",\n  \"reviewer\": \"jane.doe\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/workflows/review-decision", "host": ["{{baseUrl}}"], "path": ["workflows","review-decision"] }
+          },
+          "_description": "Expected: 200 OK. Manual Review instance transitions Suspended → Finished (REJECTED logged)."
+        }
+
+      ]
+    },
+
+    {
+      "name": "3. Discount Workflow via Elsa → Kogito (KEY DROOLS PROOF)",
+      "item": [
+
+        {
+          "name": "3A — VIP + total>=100 → 20% + freeShipping (Rule 1)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"vip\",\n  \"orderTotal\": 150\n}" },
+            "url": { "raw": "{{baseUrl}}/workflows/discount", "host": ["{{baseUrl}}"], "path": ["workflows","discount"] }
+          },
+          "_description": "EXPECT: discountPercent=20, freeShipping=true"
+        },
+
+        {
+          "name": "3B — VIP + total<100 → 10% + freeShipping (Rule 2)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"vip\",\n  \"orderTotal\": 50\n}" },
+            "url": { "raw": "{{baseUrl}}/workflows/discount", "host": ["{{baseUrl}}"], "path": ["workflows","discount"] }
+          },
+          "_description": "EXPECT: discountPercent=10, freeShipping=true"
+        },
+
+        {
+          "name": "3C — member + total>=200 → 15% + freeShipping (Rule 3)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"member\",\n  \"orderTotal\": 250\n}" },
+            "url": { "raw": "{{baseUrl}}/workflows/discount", "host": ["{{baseUrl}}"], "path": ["workflows","discount"] }
+          },
+          "_description": "EXPECT: discountPercent=15, freeShipping=true"
+        },
+
+        {
+          "name": "3D — member + total>=50 → 5% + NO freeShipping (Rule 4)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"member\",\n  \"orderTotal\": 100\n}" },
+            "url": { "raw": "{{baseUrl}}/workflows/discount", "host": ["{{baseUrl}}"], "path": ["workflows","discount"] }
+          },
+          "_description": "EXPECT: discountPercent=5, freeShipping=false"
+        },
+
+        {
+          "name": "3E — guest + total>=500 → 10% + freeShipping (Rule 5)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"guest\",\n  \"orderTotal\": 600\n}" },
+            "url": { "raw": "{{baseUrl}}/workflows/discount", "host": ["{{baseUrl}}"], "path": ["workflows","discount"] }
+          },
+          "_description": "EXPECT: discountPercent=10, freeShipping=true"
+        },
+
+        {
+          "name": "3F — guest + total<500 → 0% + NO freeShipping (Rule 6 catch-all)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"guest\",\n  \"orderTotal\": 40\n}" },
+            "url": { "raw": "{{baseUrl}}/workflows/discount", "host": ["{{baseUrl}}"], "path": ["workflows","discount"] }
+          },
+          "_description": "EXPECT: discountPercent=0, freeShipping=false"
+        },
+
+        {
+          "name": "3G — Case insensitive (VIP uppercase) → same as 3A",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"VIP\",\n  \"orderTotal\": 150\n}" },
+            "url": { "raw": "{{baseUrl}}/workflows/discount", "host": ["{{baseUrl}}"], "path": ["workflows","discount"] }
+          },
+          "_description": "EXPECT: same as 3A — discountPercent=20, freeShipping=true. DMN uses lower case() so VIP=vip."
+        }
+
+      ]
+    },
+
+    {
+      "name": "4. Direct Kogito (bypass Elsa — test DMN engine standalone)",
+      "item": [
+
+        {
+          "name": "4A — Kogito direct: VIP 150 → rule 1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"vip\",\n  \"orderTotal\": 150\n}" },
+            "url": { "raw": "{{kogitoUrl}}/DiscountTable", "host": ["{{kogitoUrl}}"], "path": ["DiscountTable"] }
+          },
+          "_description": "EXPECT: Kogito raw response with result.DiscountTable.discountPercent=20, freeShipping=true. This proves Kogito/DMN is working independently."
+        },
+
+        {
+          "name": "4B — Kogito direct: member 100 → rule 4",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"member\",\n  \"orderTotal\": 100\n}" },
+            "url": { "raw": "{{kogitoUrl}}/DiscountTable", "host": ["{{kogitoUrl}}"], "path": ["DiscountTable"] }
+          },
+          "_description": "EXPECT: result.DiscountTable.discountPercent=5, freeShipping=false."
+        },
+
+        {
+          "name": "4C — Kogito health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{kogitoUrl}}/q/health", "host": ["{{kogitoUrl}}"], "path": ["q","health"] }
+          },
+          "_description": "EXPECT: 200 OK with status=UP. Confirms Kogito container is healthy."
+        }
+
+      ]
+    },
+
+    {
+      "name": "5. Drools Decisions API (Studio management)",
+      "item": [
+
+        {
+          "name": "5A — List all DMN decisions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/elsa/api/drools/decisions", "host": ["{{baseUrl}}"], "path": ["elsa","api","drools","decisions"] }
+          },
+          "_description": "EXPECT: List of saved decisions (at minimum DiscountTable). Confirms decisions API is working."
+        },
+
+        {
+          "name": "5B — Get DiscountTable decision detail",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/elsa/api/drools/decisions/DiscountTable", "host": ["{{baseUrl}}"], "path": ["elsa","api","drools","decisions","DiscountTable"] }
+          },
+          "_description": "EXPECT: Full DMN XML content of DiscountTable. Confirms versioning/storage is working."
+        },
+
+        {
+          "name": "5C — List versions of DiscountTable",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/elsa/api/drools/decisions/DiscountTable/versions", "host": ["{{baseUrl}}"], "path": ["elsa","api","drools","decisions","DiscountTable","versions"] }
+          },
+          "_description": "EXPECT: Array of versions with version number, timestamp, comment. Proves version history is working."
+        }
+
+      ]
+    }
+
+  ]
+}

@@ -1,0 +1,41 @@
+@inherits StudioComponentBase
+@inject ILocalizer Localizer
+
+<ExpressionInput EditorContext="@EditorContext">
+    <ChildContent>
+        <MudStack Spacing="1">
+            <MudText Typo="Typo.overline" Color="Color.Primary">Business Rules (Drools/Kogito)</MudText>
+            @if (_loading)
+            {
+                <MudText Typo="Typo.body2">Loading decisions...</MudText>
+            }
+            else if (_loadError)
+            {
+                <MudText Typo="Typo.body2" Color="Color.Error">Could not load decisions — is ElsaServer running?</MudText>
+            }
+            else
+            {
+                <MudSelect T="string"
+                           Value="@_selectedKey"
+                           ValueChanged="@OnDecisionSelected"
+                           Label="DMN Decision Table"
+                           Placeholder="Select a decision..."
+                           Variant="Variant.Outlined"
+                           Dense="true"
+                           Margin="Margin.Dense">
+                    @foreach (var d in _decisions)
+                    {
+                        <MudSelectItem Value="@d.Key">@d.Name</MudSelectItem>
+                    }
+                </MudSelect>
+            }
+            @{
+                var description = EditorContext.InputDescriptor.Description ?? string.Empty;
+            }
+            @if (!string.IsNullOrWhiteSpace(description))
+            {
+                <MudText Typo="Typo.caption">@Localizer[description]</MudText>
+            }
+        </MudStack>
+    </ChildContent>
+</ExpressionInput>

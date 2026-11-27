@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ElsaServer\ElsaServer.csproj" />
+  <Project Path="src\Elsa.Extensions.Drools\Elsa.Extensions.Drools.csproj" />
+  <Project Path="src\Elsa.Extensions.Drools.Studio\Elsa.Extensions.Drools.Studio.csproj" />
+  <Project Path="ElsaStudioBlazorWasm\ElsaStudioBlazorWasm.csproj" />
+</Solution>

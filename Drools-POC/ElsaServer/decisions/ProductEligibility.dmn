@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+             id="ProductEligibility"
+             name="ProductEligibility"
+             namespace="http://camunda.org/schema/1.0/dmn">
+
+  <inputData id="id-transactionType" name="transactionType">
+    <variable id="v-transactionType" name="transactionType" typeRef="string"/>
+  </inputData>
+  <inputData id="id-purchasePrice" name="purchasePrice">
+    <variable id="v-purchasePrice" name="purchasePrice" typeRef="number"/>
+  </inputData>
+  <inputData id="id-propertyState" name="propertyState">
+    <variable id="v-propertyState" name="propertyState" typeRef="string"/>
+  </inputData>
+
+  <decision id="ProductEligibility" name="ProductEligibility">
+    <variable id="v_ProductEligibility" name="ProductEligibility" typeRef="Any"/>
+    <informationRequirement id="ir-transactionType">
+      <requiredInput href="#id-transactionType"/>
+    </informationRequirement>
+    <informationRequirement id="ir-purchasePrice">
+      <requiredInput href="#id-purchasePrice"/>
+    </informationRequirement>
+    <informationRequirement id="ir-propertyState">
+      <requiredInput href="#id-propertyState"/>
+    </informationRequirement>
+
+    <decisionTable id="dt-ProductEligibility" hitPolicy="FIRST">
+
+      <input id="i-transactionType" label="Transaction Type">
+        <inputExpression id="ie-transactionType" typeRef="string">
+          <text>transactionType</text>
+        </inputExpression>
+      </input>
+
+      <input id="i-purchasePrice" label="Purchase Price (USD)">
+        <inputExpression id="ie-purchasePrice" typeRef="number">
+          <text>purchasePrice</text>
+        </inputExpression>
+      </input>
+
+      <input id="i-propertyState" label="Property State">
+        <inputExpression id="ie-propertyState" typeRef="string">
+          <text>propertyState</text>
+        </inputExpression>
+      </input>
+
+      <output id="o-productType" label="Product Type" name="productType" typeRef="string"/>
+      <output id="o-requiresUnderwriting" label="Requires Underwriting" name="requiresUnderwriting" typeRef="boolean"/>
+      <output id="o-riskLevel" label="Risk Level" name="riskLevel" typeRef="string"/>
+      <output id="o-routingNote" label="Routing Note" name="routingNote" typeRef="string"/>
+
+      <!-- Rule 1: High-value commercial purchase (> $5M) -->
+      <rule id="r1">
+        <inputEntry id="r1-i1"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="r1-i2"><text>&gt; 5000000</text></inputEntry>
+        <inputEntry id="r1-i3"><text>-</text></inputEntry>
+        <outputEntry id="r1-o1"><text>"Both"</text></outputEntry>
+        <outputEntry id="r1-o2"><text>true</text></outputEntry>
+        <outputEntry id="r1-o3"><text>"High"</text></outputEntry>
+        <outputEntry id="r1-o4"><text>"High-value purchase: Owners + Lenders policy required. Mandatory underwriting review."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 2: Mid-value purchase ($1M-$5M) in TX -->
+      <rule id="r2">
+        <inputEntry id="r2-i1"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="r2-i2"><text>[1000000..5000000]</text></inputEntry>
+        <inputEntry id="r2-i3"><text>"TX"</text></inputEntry>
+        <outputEntry id="r2-o1"><text>"Both"</text></outputEntry>
+        <outputEntry id="r2-o2"><text>false</text></outputEntry>
+        <outputEntry id="r2-o3"><text>"Medium"</text></outputEntry>
+        <outputEntry id="r2-o4"><text>"Texas commercial purchase $1M-$5M: Owners + Lenders policy. Standard processing."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 3: Mid-value purchase ($1M-$5M) in CA -->
+      <rule id="r3">
+        <inputEntry id="r3-i1"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="r3-i2"><text>[1000000..5000000]</text></inputEntry>
+        <inputEntry id="r3-i3"><text>"CA"</text></inputEntry>
+        <outputEntry id="r3-o1"><text>"Both"</text></outputEntry>
+        <outputEntry id="r3-o2"><text>true</text></outputEntry>
+        <outputEntry id="r3-o3"><text>"High"</text></outputEntry>
+        <outputEntry id="r3-o4"><text>"California commercial purchase: Elevated regulatory risk. Underwriting review required."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 4: Mid-value purchase ($1M-$5M) any other state -->
+      <rule id="r4">
+        <inputEntry id="r4-i1"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="r4-i2"><text>[1000000..5000000]</text></inputEntry>
+        <inputEntry id="r4-i3"><text>-</text></inputEntry>
+        <outputEntry id="r4-o1"><text>"LendersPolicy"</text></outputEntry>
+        <outputEntry id="r4-o2"><text>false</text></outputEntry>
+        <outputEntry id="r4-o3"><text>"Medium"</text></outputEntry>
+        <outputEntry id="r4-o4"><text>"Commercial purchase $1M-$5M: Lenders policy standard. Owner's policy recommended."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 5: Small commercial purchase (< $1M) -->
+      <rule id="r5">
+        <inputEntry id="r5-i1"><text>"Purchase"</text></inputEntry>
+        <inputEntry id="r5-i2"><text>&lt; 1000000</text></inputEntry>
+        <inputEntry id="r5-i3"><text>-</text></inputEntry>
+        <outputEntry id="r5-o1"><text>"LendersPolicy"</text></outputEntry>
+        <outputEntry id="r5-o2"><text>false</text></outputEntry>
+        <outputEntry id="r5-o3"><text>"Low"</text></outputEntry>
+        <outputEntry id="r5-o4"><text>"Standard commercial purchase under $1M: Lenders policy only. Expedited processing."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 6: Refinance high-value (> $3M) -->
+      <rule id="r6">
+        <inputEntry id="r6-i1"><text>"Refinance"</text></inputEntry>
+        <inputEntry id="r6-i2"><text>&gt; 3000000</text></inputEntry>
+        <inputEntry id="r6-i3"><text>-</text></inputEntry>
+        <outputEntry id="r6-o1"><text>"LendersPolicy"</text></outputEntry>
+        <outputEntry id="r6-o2"><text>true</text></outputEntry>
+        <outputEntry id="r6-o3"><text>"High"</text></outputEntry>
+        <outputEntry id="r6-o4"><text>"High-value refinance: Lenders policy required. Senior underwriter review mandatory."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 7: Refinance standard -->
+      <rule id="r7">
+        <inputEntry id="r7-i1"><text>"Refinance"</text></inputEntry>
+        <inputEntry id="r7-i2"><text>-</text></inputEntry>
+        <inputEntry id="r7-i3"><text>-</text></inputEntry>
+        <outputEntry id="r7-o1"><text>"LendersPolicy"</text></outputEntry>
+        <outputEntry id="r7-o2"><text>false</text></outputEntry>
+        <outputEntry id="r7-o3"><text>"Low"</text></outputEntry>
+        <outputEntry id="r7-o4"><text>"Standard refinance: Lenders policy only. Streamlined processing."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 8: Construction loan -->
+      <rule id="r8">
+        <inputEntry id="r8-i1"><text>"Construction"</text></inputEntry>
+        <inputEntry id="r8-i2"><text>-</text></inputEntry>
+        <inputEntry id="r8-i3"><text>-</text></inputEntry>
+        <outputEntry id="r8-o1"><text>"CPL"</text></outputEntry>
+        <outputEntry id="r8-o2"><text>true</text></outputEntry>
+        <outputEntry id="r8-o3"><text>"High"</text></outputEntry>
+        <outputEntry id="r8-o4"><text>"Construction loan: Closing Protection Letter required. Full underwriting review."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 9: Equity line -->
+      <rule id="r9">
+        <inputEntry id="r9-i1"><text>"EquityLine"</text></inputEntry>
+        <inputEntry id="r9-i2"><text>-</text></inputEntry>
+        <inputEntry id="r9-i3"><text>-</text></inputEntry>
+        <outputEntry id="r9-o1"><text>"LendersPolicy"</text></outputEntry>
+        <outputEntry id="r9-o2"><text>false</text></outputEntry>
+        <outputEntry id="r9-o3"><text>"Low"</text></outputEntry>
+        <outputEntry id="r9-o4"><text>"Equity line: Lenders policy standard. Expedited title search."</text></outputEntry>
+      </rule>
+
+      <!-- Rule 10: Catch-all -->
+      <rule id="r10">
+        <inputEntry id="r10-i1"><text>-</text></inputEntry>
+        <inputEntry id="r10-i2"><text>-</text></inputEntry>
+        <inputEntry id="r10-i3"><text>-</text></inputEntry>
+        <outputEntry id="r10-o1"><text>"LendersPolicy"</text></outputEntry>
+        <outputEntry id="r10-o2"><text>false</text></outputEntry>
+        <outputEntry id="r10-o3"><text>"Medium"</text></outputEntry>
+        <outputEntry id="r10-o4"><text>"Default routing: Lenders policy. Manual review recommended."</text></outputEntry>
+      </rule>
+
+    </decisionTable>
+  </decision>
+
+</definitions>
