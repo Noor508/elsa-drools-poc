@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <!-- Elsa Studio UI hints (renders the drools-decision-picker dropdown in the workflow designer) -->
-    <PackageReference Include="Elsa.Studio.UIHints" Version="3.8.4" />
-  </ItemGroup>
+    <PackageReference Include="Elsa.Studio.UIHints" Version="3.10.3" />
+	</ItemGroup>
 
 </Project>

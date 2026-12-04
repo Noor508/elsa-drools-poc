@@ -15,17 +15,17 @@
 
   <!-- Same Elsa Studio packages as the GoRules POC — Studio UI does not change -->
   <ItemGroup>
-    <PackageReference Include="Elsa.Api.Client" Version="3.8.4" />
-    <PackageReference Include="Elsa.Studio" Version="3.8.4" />
-    <PackageReference Include="Elsa.Studio.Authentication.ElsaIdentity.BlazorWasm" Version="3.8.4" />
-    <PackageReference Include="Elsa.Studio.Authentication.ElsaIdentity.UI" Version="3.8.4" />
-    <PackageReference Include="Elsa.Studio.Authentication.OpenIdConnect.BlazorWasm" Version="3.8.4" />
-    <PackageReference Include="Elsa.Studio.Authentication.UI" Version="3.8.4" />
-    <PackageReference Include="Elsa.Studio.Core.BlazorWasm" Version="3.8.4" />
-    <PackageReference Include="Elsa.Studio.Localization.BlazorWasm" Version="3.8.4" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.12" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.12" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.12" PrivateAssets="all" />
+    <PackageReference Include="Elsa.Api.Client" Version="3.10.3" />
+    <PackageReference Include="Elsa.Studio" Version="3.10.3" />
+    <PackageReference Include="Elsa.Studio.Authentication.ElsaIdentity.BlazorWasm" Version="3.10.3" />
+    <PackageReference Include="Elsa.Studio.Authentication.ElsaIdentity.UI" Version="3.10.3" />
+    <PackageReference Include="Elsa.Studio.Authentication.OpenIdConnect.BlazorWasm" Version="3.10.3" />
+    <PackageReference Include="Elsa.Studio.Authentication.UI" Version="3.10.3" />
+    <PackageReference Include="Elsa.Studio.Core.BlazorWasm" Version="3.10.3" />
+    <PackageReference Include="Elsa.Studio.Localization.BlazorWasm" Version="3.10.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.14" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="10.0.14" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.14" />
   </ItemGroup>
 
   <!-- KEY CHANGE: references our Drools Studio module instead of Zen.Studio -->

@@ -12,8 +12,8 @@
 
   <ItemGroup>
     <!-- Elsa core + EF Core persistence helpers -->
-    <PackageReference Include="Elsa" Version="3.8.4" />
-    <PackageReference Include="Elsa.Persistence.EFCore.Common" Version="3.8.4" />
+	<PackageReference Include="Elsa" Version="3.10.3" />
+    <PackageReference Include="Elsa.Persistence.EFCore.Common" Version="3.10.3" />
 
     <!-- EF Core + SQLite: stores decision table metadata (key, name, DMN content) -->
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />

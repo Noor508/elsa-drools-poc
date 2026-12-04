@@ -7,8 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Elsa" Version="3.8.4" />
-    <PackageReference Include="Elsa.ServiceBus.MassTransit" Version="3.8.4" />
+  	<PackageReference Include="Elsa" Version="3.10.3" />
+    <PackageReference Include="Elsa.ServiceBus.MassTransit" Version="3.10.3" />
+
     <PackageReference Include="MassTransit" Version="8.5.7" />
   </ItemGroup>
 

@@ -9,21 +9,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Elsa" Version="3.8.4" />
-    <PackageReference Include="Elsa.Dashboard.Api" Version="3.8.4" />
-    <PackageReference Include="Elsa.Expressions.CSharp" Version="3.8.4" />
-    <PackageReference Include="Elsa.Expressions.JavaScript" Version="3.8.4" />
-    <PackageReference Include="Elsa.Expressions.Liquid" Version="3.8.4" />
-    <PackageReference Include="Elsa.Http" Version="3.8.4" />
-    <PackageReference Include="Elsa.Identity" Version="3.8.4" />
-    <PackageReference Include="Elsa.Persistence.EFCore" Version="3.8.4" />
-    <PackageReference Include="Elsa.Persistence.EFCore.Sqlite" Version="3.8.4" />
-    <PackageReference Include="Elsa.Scheduling" Version="3.8.4" />
-    <PackageReference Include="Elsa.ServiceBus.MassTransit" Version="3.8.4" />
-    <PackageReference Include="Elsa.ServiceBus.MassTransit.RabbitMq" Version="3.8.4" />
-    <PackageReference Include="Elsa.Tenants.AspNetCore" Version="3.8.4" />
-    <PackageReference Include="Elsa.Workflows.Api" Version="3.8.4" />
-    <PackageReference Include="Elsa.Workflows.Runtime.Dashboard" Version="3.8.4" />
+  <PackageReference Include="Elsa" Version="3.10.3" />
+    <PackageReference Include="Elsa.Dashboard.Api" Version="3.10.3" />
+    <PackageReference Include="Elsa.Expressions.CSharp" Version="3.10.3" />
+    <PackageReference Include="Elsa.Expressions.JavaScript" Version="3.10.3" />
+    <PackageReference Include="Elsa.Expressions.Liquid" Version="3.10.3" />
+    <PackageReference Include="Elsa.Http" Version="3.10.3" />
+    <PackageReference Include="Elsa.Identity" Version="3.10.3" />
+    <PackageReference Include="Elsa.Persistence.EFCore" Version="3.10.3" />
+    <PackageReference Include="Elsa.Persistence.EFCore.Sqlite" Version="3.10.3" />
+    <PackageReference Include="Elsa.Scheduling" Version="3.10.3" />
+    <PackageReference Include="Elsa.ServiceBus.MassTransit" Version="3.10.3" />
+    <PackageReference Include="Elsa.ServiceBus.MassTransit.RabbitMq" Version="3.10.3" />
+    <PackageReference Include="Elsa.Tenants.AspNetCore" Version="3.10.3" />
+    <PackageReference Include="Elsa.Workflows.Api" Version="3.10.3" />
+    <PackageReference Include="Elsa.Workflows.Runtime.Dashboard" Version="3.10.3" />
     <PackageReference Include="MassTransit" Version="8.5.7" />
   </ItemGroup>
 

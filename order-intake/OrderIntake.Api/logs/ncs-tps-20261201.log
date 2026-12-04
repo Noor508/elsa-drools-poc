@@ -1,0 +1,143 @@
+[2026-12-01 21:14:19.439 INF] [] Starting NCS TPS API... {}
+[2026-12-01 21:14:29.786 INF] [MassTransit] Configured endpoint OrderIntakeComplete, Consumer: OrderIntake.Api.Consumers.OrderIntakeCompleteConsumer {}
+[2026-12-01 21:14:30.470 INF] [] NCS TPS API started. Navigate to http://localhost:5001 for Swagger UI. {}
+[2026-12-01 21:14:31.440 INF] [MassTransit] Bus started: "rabbitmq://localhost:5673/" {}
+[2026-12-01 21:16:09.160 WRN] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders responded 401 in 477ms | User: anonymous {"RequestId":"0HNQFOPK8RKA0:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKA0"}
+[2026-12-01 21:16:09.292 WRN] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST [REDACTED] responded 400 in 77ms | User: anonymous {"RequestId":"0HNQFOPK8RKA1:00000001","RequestPath":"/api/auth/refresh","ConnectionId":"0HNQFOPK8RKA1"}
+[2026-12-01 21:16:42.213 INF] [OrderIntake.Api.Auth.AuthController] User admin logged in successfully {"ActionId":"1e2021f8-24db-428a-a685-9668b47494b3","ActionName":"OrderIntake.Api.Auth.AuthController.Login (OrderIntake.Api)","RequestId":"0HNQFOPK8RKA2:00000001","RequestPath":"/api/auth/login","ConnectionId":"0HNQFOPK8RKA2"}
+[2026-12-01 21:16:42.272 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST [REDACTED] responded 200 in 892ms | User: anonymous {"RequestId":"0HNQFOPK8RKA2:00000001","RequestPath":"/api/auth/login","ConnectionId":"0HNQFOPK8RKA2"}
+[2026-12-01 21:16:42.750 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders responded 200 in 394ms | User: admin {"RequestId":"0HNQFOPK8RKA3:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKA3"}
+[2026-12-01 21:17:27.059 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders responded 200 in 16ms | User: admin {"RequestId":"0HNQFOPK8RKA4:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKA4"}
+[2026-12-01 21:17:27.742 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders responded 200 in 14ms | User: admin {"RequestId":"0HNQFOPK8RKA5:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKA5"}
+[2026-12-01 21:18:17.625 INF] [OrderIntake.Api.Auth.AuthController] User admin logged in successfully {"ActionId":"1e2021f8-24db-428a-a685-9668b47494b3","ActionName":"OrderIntake.Api.Auth.AuthController.Login (OrderIntake.Api)","RequestId":"0HNQFOPK8RKA6:00000001","RequestPath":"/api/auth/login","ConnectionId":"0HNQFOPK8RKA6"}
+[2026-12-01 21:18:17.633 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST [REDACTED] responded 200 in 331ms | User: anonymous {"RequestId":"0HNQFOPK8RKA6:00000001","RequestPath":"/api/auth/login","ConnectionId":"0HNQFOPK8RKA6"}
+[2026-12-01 21:18:17.870 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders responded 201 in 214ms | User: admin {"RequestId":"0HNQFOPK8RKA6:00000002","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKA6"}
+[2026-12-01 21:19:31.714 INF] [MassTransit] Usage Telemetry: {"id":"64230000-05d7-e69b-c021-08df4fc62d84","created":"2026-12-01T21:14:29.5697847\u002B05:00","host":{"framework_version":"10.0.13","mass_transit_version":"8.5.7.0","operating_system_version":"Microsoft Windows NT 10.0.22631.0","time_zone_info":"(UTC\u002B05:00) Islamabad, Karachi","commit_hash":"855cf1752c94ca9498e0c45ce8d09fdc9e957dd6"},"bus":[{"created":"2026-12-01T21:14:29.5763180\u002B05:00","configured":"2026-12-01T21:14:30.0970845\u002B05:00","started":"2026-12-01T21:14:31.4355198\u002B05:00","name":"IBus","endpoints":[{"name":"OrderIntakeComplete","type":"RabbitMQ","prefetch_count":44,"consumer_count":1,"message_count":1},{"name":"_bus_","type":"RabbitMQ","prefetch_count":44}]}]} {}
+[2026-12-01 21:23:41.040 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders responded 200 in 11ms | User: admin {"RequestId":"0HNQFOPK8RKA7:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKA7"}
+[2026-12-01 21:24:47.874 INF] [OrderIntake.Api.Auth.AuthController] User 1 logged out {"ActionId":"8a472a8f-c238-4402-88aa-c783dd568724","ActionName":"OrderIntake.Api.Auth.AuthController.Logout (OrderIntake.Api)","RequestId":"0HNQFOPK8RKA8:00000001","RequestPath":"/api/auth/logout","ConnectionId":"0HNQFOPK8RKA8"}
+[2026-12-01 21:24:47.898 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/auth/logout responded 204 in 53ms | User: admin {"RequestId":"0HNQFOPK8RKA8:00000001","RequestPath":"/api/auth/logout","ConnectionId":"0HNQFOPK8RKA8"}
+[2026-12-01 21:30:47.073 INF] [OrderIntake.Api.Auth.AuthController] User admin logged in successfully {"ActionId":"1e2021f8-24db-428a-a685-9668b47494b3","ActionName":"OrderIntake.Api.Auth.AuthController.Login (OrderIntake.Api)","RequestId":"0HNQFOPK8RKA9:00000001","RequestPath":"/api/auth/login","ConnectionId":"0HNQFOPK8RKA9"}
+[2026-12-01 21:30:47.108 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST [REDACTED] responded 200 in 199ms | User: anonymous {"RequestId":"0HNQFOPK8RKA9:00000001","RequestPath":"/api/auth/login","ConnectionId":"0HNQFOPK8RKA9"}
+[2026-12-01 21:30:47.168 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders responded 200 in 7ms | User: admin {"RequestId":"0HNQFOPK8RKAA:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKAA"}
+[2026-12-01 21:34:04.851 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders responded 201 in 21ms | User: admin {"RequestId":"0HNQFOPK8RKAB:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKAB"}
+[2026-12-01 21:35:09.343 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/parties responded 201 in 123ms | User: admin {"RequestId":"0HNQFOPK8RKAB:00000002","RequestPath":"/api/parties","ConnectionId":"0HNQFOPK8RKAB"}
+[2026-12-01 21:35:09.586 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943/parties responded 200 in 194ms | User: admin {"RequestId":"0HNQFOPK8RKAB:00000003","RequestPath":"/api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943/parties","ConnectionId":"0HNQFOPK8RKAB"}
+[2026-12-01 21:35:31.394 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943/properties responded 200 in 140ms | User: admin {"RequestId":"0HNQFOPK8RKAB:00000004","RequestPath":"/api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943/properties","ConnectionId":"0HNQFOPK8RKAB"}
+[2026-12-01 21:35:47.489 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943/loans responded 200 in 211ms | User: admin {"RequestId":"0HNQFOPK8RKAB:00000005","RequestPath":"/api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943/loans","ConnectionId":"0HNQFOPK8RKAB"}
+[2026-12-01 21:35:47.637 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP PATCH /api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943 responded 200 in 77ms | User: admin {"RequestId":"0HNQFOPK8RKAB:00000006","RequestPath":"/api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943","ConnectionId":"0HNQFOPK8RKAB"}
+[2026-12-01 21:35:47.955 INF] [OrderIntake.Api.Consumers.OrderIntakeCompleteConsumer] OrderIntakeComplete received — Order=NCS-20261201-DCAE11 PublicId=c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943 Customer= ProductType=LendersPolicy RiskLevel=Medium Email= {}
+[2026-12-01 21:35:47.968 INF] [OrderIntake.Api.Consumers.OrderIntakeCompleteConsumer] ════════════════════════════════════════════════════════
+EMAIL NOTIFICATION (simulated — configure Email:SmtpHost to send real email)
+To:      
+Subject: NCS Order NCS-20261201-DCAE11 — Intake Complete
+────────────────────────────────────────────────────────
+Dear ,
+
+Your NCS TitleFlow order has been successfully submitted and is ready for processing.
+
+Order Summary
+─────────────────────────────────────────
+  Order Number  : NCS-20261201-DCAE11
+  Reference ID  : c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943
+  Product Type  : LendersPolicy
+  Risk Level    : Medium
+  Completed     : 2026-12-01 16:35 UTC
+─────────────────────────────────────────
+
+Your order will now proceed to compliance screening.
+You will receive updates as the title search progresses.
+
+Thank you,
+NCS TitleFlow Team
+Stewart National Commercial Services
+════════════════════════════════════════════════════════ {}
+[2026-12-01 21:35:48.003 WRN] [Microsoft.EntityFrameworkCore.Query] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'. {"EventId":{"Id":20504,"Name":"Microsoft.EntityFrameworkCore.Query.MultipleCollectionIncludeWarning"},"ActionId":"f2b0d483-a083-4979-beb4-47d824312bf8","ActionName":"OrderIntake.Api.Controllers.OrdersController.GetById (OrderIntake.Api)","RequestId":"0HNQFOPK8RKAC:00000001","RequestPath":"/api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943","ConnectionId":"0HNQFOPK8RKAC"}
+[2026-12-01 21:35:48.179 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943 responded 200 in 212ms | User: admin {"RequestId":"0HNQFOPK8RKAC:00000001","RequestPath":"/api/orders/c3aa5d81-6b1f-4eb3-bd54-b3702eeb9943","ConnectionId":"0HNQFOPK8RKAC"}
+[2026-12-01 21:38:00.335 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders responded 200 in 10ms | User: admin {"RequestId":"0HNQFOPK8RKAD:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKAD"}
+[2026-12-01 21:45:57.614 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders responded 201 in 26ms | User: admin {"RequestId":"0HNQFOPK8RKAE:00000001","RequestPath":"/api/orders","ConnectionId":"0HNQFOPK8RKAE"}
+[2026-12-01 21:47:05.792 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/parties responded 201 in 14ms | User: admin {"RequestId":"0HNQFOPK8RKAE:00000002","RequestPath":"/api/parties","ConnectionId":"0HNQFOPK8RKAE"}
+[2026-12-01 21:47:05.819 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee/parties responded 200 in 15ms | User: admin {"RequestId":"0HNQFOPK8RKAE:00000003","RequestPath":"/api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee/parties","ConnectionId":"0HNQFOPK8RKAE"}
+[2026-12-01 21:47:23.722 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee/properties responded 200 in 17ms | User: admin {"RequestId":"0HNQFOPK8RKAE:00000004","RequestPath":"/api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee/properties","ConnectionId":"0HNQFOPK8RKAE"}
+[2026-12-01 21:47:31.759 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP POST /api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee/loans responded 200 in 18ms | User: admin {"RequestId":"0HNQFOPK8RKAE:00000005","RequestPath":"/api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee/loans","ConnectionId":"0HNQFOPK8RKAE"}
+[2026-12-01 21:47:31.831 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP PATCH /api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee responded 200 in 12ms | User: admin {"RequestId":"0HNQFOPK8RKAE:00000006","RequestPath":"/api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee","ConnectionId":"0HNQFOPK8RKAE"}
+[2026-12-01 21:47:31.885 INF] [OrderIntake.Api.Consumers.OrderIntakeCompleteConsumer] OrderIntakeComplete received — Order=NCS-20261201-F26E8B PublicId=b745731d-58b7-4b88-b257-a7c7e7d5e5ee Customer= ProductType=LendersPolicy RiskLevel=Medium Email= {}
+[2026-12-01 21:47:31.904 INF] [OrderIntake.Api.Consumers.OrderIntakeCompleteConsumer] ════════════════════════════════════════════════════════
+EMAIL NOTIFICATION (simulated — configure Email:SmtpHost to send real email)
+To:      
+Subject: NCS Order NCS-20261201-F26E8B — Intake Complete
+────────────────────────────────────────────────────────
+Dear ,
+
+Your NCS TitleFlow order has been successfully submitted and is ready for processing.
+
+Order Summary
+─────────────────────────────────────────
+  Order Number  : NCS-20261201-F26E8B
+  Reference ID  : b745731d-58b7-4b88-b257-a7c7e7d5e5ee
+  Product Type  : LendersPolicy
+  Risk Level    : Medium
+  Completed     : 2026-12-01 16:47 UTC
+─────────────────────────────────────────
+
+Your order will now proceed to compliance screening.
+You will receive updates as the title search progresses.
+
+Thank you,
+NCS TitleFlow Team
+Stewart National Commercial Services
+════════════════════════════════════════════════════════ {}
+[2026-12-01 21:47:32.730 INF] [OrderIntake.Api.Middleware.RequestLoggingMiddleware] HTTP GET /api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee responded 200 in 7ms | User: admin {"RequestId":"0HNQFOPK8RKAF:00000001","RequestPath":"/api/orders/b745731d-58b7-4b88-b257-a7c7e7d5e5ee","ConnectionId":"0HNQFOPK8RKAF"}
+[2026-12-01 23:59:56.042 WRN] [MassTransit] Connection Failed: "rabbitmq://localhost:5673/" {}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.IO.IOException: connection.start was never received, likely due to a network timeout
+ ---> System.IO.EndOfStreamException: Pipe is completed.
+   at RabbitMQ.Client.Impl.InboundFrame.ReadFromPipeAsync(PipeReader reader, UInt32 maxInboundMessageBodySize, InboundFrame frame, CancellationToken mainLoopCancellationToken)
+   at RabbitMQ.Client.Framing.Connection.ReceiveLoopAsync(CancellationToken mainLoopCancellationToken)
+   at RabbitMQ.Client.Framing.Connection.MainLoop()
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Framing.Connection.StartAndTuneAsync(CancellationToken cancellationToken)
+   at RabbitMQ.Client.Framing.Connection.OpenAsync(CancellationToken cancellationToken)
+   at RabbitMQ.Client.Framing.Connection.OpenAsync(CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at MassTransit.RabbitMqTransport.ConnectionContextFactory.CreateConnection(ISupervisor supervisor) in /_/src/Transports/MassTransit.RabbitMqTransport/RabbitMqTransport/ConnectionContextFactory.cs:line 101
+[2026-12-01 23:59:57.813 INF] [MassTransit] Retrying "00:00:05.1934655": Broker unreachable: guest@localhost:5673/ {}
+MassTransit.RabbitMqConnectionException: Broker unreachable: guest@localhost:5673/
+ ---> RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.IO.IOException: connection.start was never received, likely due to a network timeout
+ ---> System.IO.EndOfStreamException: Pipe is completed.
+   at RabbitMQ.Client.Impl.InboundFrame.ReadFromPipeAsync(PipeReader reader, UInt32 maxInboundMessageBodySize, InboundFrame frame, CancellationToken mainLoopCancellationToken)
+   at RabbitMQ.Client.Framing.Connection.ReceiveLoopAsync(CancellationToken mainLoopCancellationToken)
+   at RabbitMQ.Client.Framing.Connection.MainLoop()
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Framing.Connection.StartAndTuneAsync(CancellationToken cancellationToken)
+   at RabbitMQ.Client.Framing.Connection.OpenAsync(CancellationToken cancellationToken)
+   at RabbitMQ.Client.Framing.Connection.OpenAsync(CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at MassTransit.RabbitMqTransport.ConnectionContextFactory.CreateConnection(ISupervisor supervisor) in /_/src/Transports/MassTransit.RabbitMqTransport/RabbitMqTransport/ConnectionContextFactory.cs:line 101
+   --- End of inner exception stack trace ---
+   at MassTransit.RabbitMqTransport.ConnectionContextFactory.CreateConnection(ISupervisor supervisor) in /_/src/Transports/MassTransit.RabbitMqTransport/RabbitMqTransport/ConnectionContextFactory.cs:line 128
+   at MassTransit.Internals.TaskExtensions.<>c__DisplayClass2_0`1.<<OrCanceled>g__WaitAsync|0>d.MoveNext() in /_/src/MassTransit.Abstractions/Internals/Extensions/TaskExtensions.cs:line 72
+--- End of stack trace from previous location ---
+   at MassTransit.Internals.TaskExtensions.<>c__DisplayClass2_0`1.<<OrCanceled>g__WaitAsync|0>d.MoveNext() in /_/src/MassTransit.Abstractions/Internals/Extensions/TaskExtensions.cs:line 72
+--- End of stack trace from previous location ---
+   at MassTransit.RabbitMqTransport.ConnectionContextFactory.CreateSharedConnection(Task`1 context, CancellationToken cancellationToken) in /_/src/Transports/MassTransit.RabbitMqTransport/RabbitMqTransport/ConnectionContextFactory.cs:line 73
+   at MassTransit.Agents.PipeContextSupervisor`1.Send(IPipe`1 pipe, CancellationToken cancellationToken) in /_/src/MassTransit/Agents/PipeContextSupervisor.cs:line 51
+   at MassTransit.Agents.PipeContextSupervisor`1.Send(IPipe`1 pipe, CancellationToken cancellationToken) in /_/src/MassTransit/Agents/PipeContextSupervisor.cs:line 61
+   at MassTransit.Agents.PipeContextSupervisor`1.Send(IPipe`1 pipe, CancellationToken cancellationToken) in /_/src/MassTransit/Agents/PipeContextSupervisor.cs:line 67
+   at MassTransit.SupervisorExtensions.<>c__DisplayClass5_0`2.<<CreateAgent>g__HandleSupervisorTask|0>d.MoveNext() in /_/src/MassTransit/SupervisorExtensions.cs:line 139
+--- End of stack trace from previous location ---
+   at MassTransit.Internals.TaskExtensions.<>c__DisplayClass2_0`1.<<OrCanceled>g__WaitAsync|0>d.MoveNext() in /_/src/MassTransit.Abstractions/Internals/Extensions/TaskExtensions.cs:line 72
+--- End of stack trace from previous location ---
+   at MassTransit.Internals.TaskExtensions.<>c__DisplayClass2_0`1.<<OrCanceled>g__WaitAsync|0>d.MoveNext() in /_/src/MassTransit.Abstractions/Internals/Extensions/TaskExtensions.cs:line 72
+--- End of stack trace from previous location ---
+   at MassTransit.RabbitMqTransport.ChannelContextFactory.CreateSharedChannel(Task`1 context, CancellationToken cancellationToken) in /_/src/Transports/MassTransit.RabbitMqTransport/RabbitMqTransport/ChannelContextFactory.cs:line 77
+   at MassTransit.Agents.PipeContextSupervisor`1.Send(IPipe`1 pipe, CancellationToken cancellationToken) in /_/src/MassTransit/Agents/PipeContextSupervisor.cs:line 51
+   at MassTransit.Agents.PipeContextSupervisor`1.Send(IPipe`1 pipe, CancellationToken cancellationToken) in /_/src/MassTransit/Agents/PipeContextSupervisor.cs:line 61
+   at MassTransit.Agents.PipeContextSupervisor`1.Send(IPipe`1 pipe, CancellationToken cancellationToken) in /_/src/MassTransit/Agents/PipeContextSupervisor.cs:line 67
+   at MassTransit.Transports.ReceiveTransport`1.ReceiveTransportAgent.RunTransport() in /_/src/MassTransit/Transports/ReceiveTransport.cs:line 203
+   at MassTransit.Transports.ReceiveTransport`1.ReceiveTransportAgent.RunTransport() in /_/src/MassTransit/Transports/ReceiveTransport.cs:line 208
+   at MassTransit.Transports.ReceiveTransport`1.ReceiveTransportAgent.Run() in /_/src/MassTransit/Transports/ReceiveTransport.cs:line 145
